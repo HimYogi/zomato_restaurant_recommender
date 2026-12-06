@@ -1,0 +1,59 @@
+"""Application settings loaded from environment / .env."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+@dataclass(frozen=True)
+class Settings:
+    llm_api_key: str | None
+    llm_model: str
+    llm_base_url: str | None
+    candidate_limit: int
+    result_limit: int
+    budget_low_max: int
+    budget_medium_max: int
+    hf_dataset_id: str
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None or raw.strip() == "":
+        return default
+    return int(raw)
+
+
+def _resolve_api_key() -> str | None:
+    # Prefer LLM_API_KEY when both are set.
+    for name in ("LLM_API_KEY", "OPENAI_API_KEY"):
+        value = os.getenv(name)
+        if value is not None and value.strip():
+            return value.strip()
+    return None
+
+
+def get_settings() -> Settings:
+    base_url = os.getenv("LLM_BASE_URL")
+    if base_url is not None:
+        base_url = base_url.strip() or None
+
+    return Settings(
+        llm_api_key=_resolve_api_key(),
+        llm_model=os.getenv("LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini",
+        llm_base_url=base_url,
+        candidate_limit=_env_int("CANDIDATE_LIMIT", 20),
+        result_limit=_env_int("RESULT_LIMIT", 5),
+        budget_low_max=_env_int("BUDGET_LOW_MAX", 400),
+        budget_medium_max=_env_int("BUDGET_MEDIUM_MAX", 800),
+        hf_dataset_id=os.getenv(
+            "HF_DATASET_ID",
+            "ManikaSaini/zomato-restaurant-recommendation",
+        ).strip()
+        or "ManikaSaini/zomato-restaurant-recommendation",
+    )
