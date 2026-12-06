@@ -6,6 +6,7 @@ from src.models.schemas import Candidate, Preferences, RecommendationResult
 
 def test_get_settings_defaults(monkeypatch):
     monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("LLM_MODEL", raising=False)
     monkeypatch.delenv("LLM_BASE_URL", raising=False)
@@ -17,8 +18,8 @@ def test_get_settings_defaults(monkeypatch):
 
     settings = get_settings()
     assert settings.llm_api_key is None
-    assert settings.llm_model == "gpt-4o-mini"
-    assert settings.llm_base_url is None
+    assert settings.llm_model == "llama-3.3-70b-versatile"
+    assert settings.llm_base_url == "https://api.groq.com/openai/v1"
     assert settings.candidate_limit == 20
     assert settings.result_limit == 5
     assert settings.budget_low_max == 400
