@@ -27,32 +27,44 @@ def get_cleaned_data() -> pd.DataFrame:
     return clean_restaurants(raw)
 
 
+def safe_load_cleaned_data() -> tuple[pd.DataFrame | None, str | None]:
+    """Load cleaned restaurants; return (df, None) or (None, error message)."""
+    try:
+        return get_cleaned_data(), None
+    except Exception as exc:  # noqa: BLE001 — surface friendly UI error
+        return None, f"{type(exc).__name__}: {exc}"
+
+
 def _settings_with_secrets(base: Settings) -> Settings:
     """Prefer env/.env; fall back to Streamlit secrets when present."""
     if base.llm_api_key:
         return base
     try:
         secrets = st.secrets
-    except Exception:  # noqa: BLE001 — secrets.toml may be absent locally
-        return base
+        # Avoid StreamlitSecretNotFoundError when no secrets.toml exists.
+        loader = getattr(secrets, "load_if_toml_exists", None)
+        if callable(loader) and not loader():
+            return base
 
-    key = None
-    for name in ("LLM_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY"):
-        value = secrets.get(name)
-        if value is not None and str(value).strip():
-            key = str(value).strip()
-            break
-    if not key:
-        return base
+        key = None
+        for name in ("LLM_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY"):
+            value = secrets.get(name)
+            if value is not None and str(value).strip():
+                key = str(value).strip()
+                break
+        if not key:
+            return base
 
-    model = str(secrets.get("LLM_MODEL") or "").strip() or base.llm_model
-    base_url_raw = secrets.get("LLM_BASE_URL")
-    base_url = (
-        str(base_url_raw).strip()
-        if base_url_raw is not None and str(base_url_raw).strip()
-        else base.llm_base_url
-    )
-    return replace(base, llm_api_key=key, llm_model=model, llm_base_url=base_url)
+        model = str(secrets.get("LLM_MODEL") or "").strip() or base.llm_model
+        base_url_raw = secrets.get("LLM_BASE_URL")
+        base_url = (
+            str(base_url_raw).strip()
+            if base_url_raw is not None and str(base_url_raw).strip()
+            else base.llm_base_url
+        )
+        return replace(base, llm_api_key=key, llm_model=model, llm_base_url=base_url)
+    except Exception:  # noqa: BLE001 — missing/invalid secrets must not crash UI
+        return base
 
 
 def _format_cost(value: float | None) -> str:
@@ -112,7 +124,15 @@ def main() -> None:
     )
 
     settings = _settings_with_secrets(get_settings())
-    df = get_cleaned_data()
+    df, load_error = safe_load_cleaned_data()
+    if load_error is not None or df is None:
+        st.error(
+            "Could not load Bangalore restaurant data. "
+            "Check your network connection and try refreshing the page.\n\n"
+            f"Details: {load_error}"
+        )
+        return
+
     locations = unique_locations(df)
     cuisine_options = top_cuisines(df, n=30)
 
