@@ -18,7 +18,7 @@ def test_get_settings_defaults(monkeypatch):
 
     settings = get_settings()
     assert settings.llm_api_key is None
-    assert settings.llm_model == "llama-3.3-70b-versatile"
+    assert settings.llm_model == "openai/gpt-oss-20b"
     assert settings.llm_base_url == "https://api.groq.com/openai/v1"
     assert settings.candidate_limit == 20
     assert settings.result_limit == 5

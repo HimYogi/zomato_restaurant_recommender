@@ -11,7 +11,7 @@ from src.services.recommend import recommend
 def _settings(**overrides) -> Settings:
     base = dict(
         llm_api_key="test-key",
-        llm_model="llama-3.3-70b-versatile",
+        llm_model="openai/gpt-oss-20b",
         llm_base_url="https://api.groq.com/openai/v1",
         candidate_limit=20,
         result_limit=5,
