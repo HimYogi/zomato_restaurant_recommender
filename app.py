@@ -21,6 +21,11 @@ BUDGET_LABELS: dict[str, BudgetBand] = {
 }
 
 
+def _clear_selected_locations() -> None:
+    """on_click callback — must clear before the multiselect is instantiated."""
+    st.session_state.selected_locations = []
+
+
 @st.cache_data(show_spinner="Loading Bangalore restaurants…")
 def get_cleaned_data() -> pd.DataFrame:
     raw = load_raw_dataset()
@@ -154,9 +159,11 @@ def main() -> None:
     with clear_col:
         st.write("")  # align with label
         st.write("")
-        if st.button("Clear locations", disabled=not st.session_state.selected_locations):
-            st.session_state.selected_locations = []
-            st.rerun()
+        st.button(
+            "Clear locations",
+            disabled=not st.session_state.selected_locations,
+            on_click=_clear_selected_locations,
+        )
 
     with st.form("preferences_form"):
         budget_label = st.selectbox("Budget", options=list(BUDGET_LABELS.keys()), index=1)
