@@ -26,7 +26,7 @@ def _settings(**overrides) -> Settings:
 def test_missing_api_key(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="medium",
         cuisine="North Indian",
         min_rating=3.5,
@@ -51,7 +51,7 @@ def test_missing_api_key(sample_raw_df):
 def test_no_matches_skips_llm(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="low",
         cuisine="Italian",
         min_rating=4.5,
@@ -70,7 +70,7 @@ def test_no_matches_skips_llm(sample_raw_df):
 def test_ok_path_merges_reasons(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="medium",
         cuisine="North Indian",
         min_rating=4.0,
@@ -94,7 +94,7 @@ def test_ok_path_merges_reasons(sample_raw_df):
 def test_llm_error_returns_candidates_fallback(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="medium",
         cuisine="North Indian",
         min_rating=4.0,

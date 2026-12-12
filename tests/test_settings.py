@@ -29,7 +29,7 @@ def test_get_settings_defaults(monkeypatch):
 
 def test_preferences_and_candidate_schemas():
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="medium",
         cuisine="North Indian",
         min_rating=3.5,

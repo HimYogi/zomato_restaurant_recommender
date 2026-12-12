@@ -27,7 +27,7 @@ def build_messages(
 ) -> list[dict]:
     payload = {
         "preferences": {
-            "location": prefs.location,
+            "locations": prefs.locations,
             "budget": prefs.budget,
             "cuisine": prefs.cuisine,
             "min_rating": prefs.min_rating,

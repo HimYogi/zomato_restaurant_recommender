@@ -136,13 +136,29 @@ def main() -> None:
     locations = unique_locations(df)
     cuisine_options = top_cuisines(df, n=30)
 
-    with st.form("preferences_form"):
-        location = st.selectbox(
-            "Location (Bangalore area)",
-            options=locations if locations else ["(no locations loaded)"],
-            index=0,
+    # Outside the form so "Clear locations" can update without submitting recommend.
+    if "selected_locations" not in st.session_state:
+        st.session_state.selected_locations = []
+
+    loc_col, clear_col = st.columns([4, 1])
+    with loc_col:
+        selected_locations = st.multiselect(
+            "Locations (Bangalore areas)",
+            options=locations if locations else [],
+            max_selections=5,
+            placeholder="Select up to 5 localities",
             disabled=not locations,
+            key="selected_locations",
+            help="Pick 1–5 areas. Recommendations include restaurants in any selected area.",
         )
+    with clear_col:
+        st.write("")  # align with label
+        st.write("")
+        if st.button("Clear locations", disabled=not st.session_state.selected_locations):
+            st.session_state.selected_locations = []
+            st.rerun()
+
+    with st.form("preferences_form"):
         budget_label = st.selectbox("Budget", options=list(BUDGET_LABELS.keys()), index=1)
         cuisine_pick = st.selectbox(
             "Cuisine",
@@ -176,9 +192,13 @@ def main() -> None:
         st.error("Restaurant data failed to load. Check your network and try again.")
         return
 
+    if not selected_locations:
+        st.info("Pick at least one locality (up to 5), then click Get recommendations.")
+        return
+
     cuisine = cuisine_custom.strip() or cuisine_pick
     prefs = Preferences(
-        location=location,
+        locations=list(selected_locations)[:5],
         budget=BUDGET_LABELS[budget_label],
         cuisine=cuisine,
         min_rating=float(min_rating),

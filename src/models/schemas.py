@@ -11,7 +11,7 @@ RecommendStatus = Literal["ok", "no_matches", "llm_error", "missing_api_key"]
 
 
 class Preferences(BaseModel):
-    location: str
+    locations: list[str]
     budget: BudgetBand
     cuisine: str
     min_rating: float

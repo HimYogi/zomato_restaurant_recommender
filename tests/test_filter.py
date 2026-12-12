@@ -18,7 +18,7 @@ def test_budget_ranges():
 def test_filter_by_location_cuisine_rating_budget(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="medium",
         cuisine="North Indian",
         min_rating=4.0,
@@ -31,10 +31,44 @@ def test_filter_by_location_cuisine_rating_budget(sample_raw_df):
     assert filtered["cost_for_two"].between(401, 800).all()
 
 
+def test_filter_matches_any_of_multiple_locations(sample_raw_df):
+    cleaned = clean_restaurants(sample_raw_df)
+    both = Preferences(
+        locations=["Banashankari", "Indiranagar"],
+        budget="medium",
+        cuisine="North Indian",
+        min_rating=4.0,
+    )
+    only_indi = Preferences(
+        locations=["Indiranagar"],
+        budget="medium",
+        cuisine="North Indian",
+        min_rating=4.0,
+    )
+    filtered_both = filter_restaurants(cleaned, both)
+    filtered_indi = filter_restaurants(cleaned, only_indi)
+    # OR semantics: Banashankari rows still match when Indiranagar is also selected
+    assert not filtered_both.empty
+    assert (filtered_both["location"].str.lower() == "banashankari").all()
+    assert filtered_indi.empty
+
+
+def test_filter_empty_locations_returns_empty(sample_raw_df):
+    cleaned = clean_restaurants(sample_raw_df)
+    prefs = Preferences(
+        locations=[],
+        budget="medium",
+        cuisine="North Indian",
+        min_rating=3.0,
+    )
+    filtered = filter_restaurants(cleaned, prefs)
+    assert filtered.empty
+
+
 def test_filter_zero_matches_returns_empty(sample_raw_df):
     cleaned = clean_restaurants(sample_raw_df)
     prefs = Preferences(
-        location="Banashankari",
+        locations=["Banashankari"],
         budget="low",
         cuisine="Italian",
         min_rating=4.5,

@@ -33,8 +33,11 @@ def filter_restaurants(
         return df.copy()
 
     out = df.copy()
-    loc = prefs.location.strip().lower()
-    out = out[out["location"].fillna("").astype(str).str.strip().str.lower() == loc]
+    locs = {loc.strip().lower() for loc in prefs.locations if loc and str(loc).strip()}
+    if not locs:
+        return out.iloc[0:0].copy()
+    location_col = out["location"].fillna("").astype(str).str.strip().str.lower()
+    out = out[location_col.isin(locs)]
 
     cuisine = prefs.cuisine.strip().lower()
     if cuisine:
