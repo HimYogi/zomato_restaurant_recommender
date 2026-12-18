@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Bangalore Bites">
+  <defs>
+<g id="bb-fork">
+      <path d="M47 266 L45 450 Q52 468 59 450 L57 266 Z" fill="#F7A8A0" stroke="#3D3A3A" stroke-width="3.5" stroke-linejoin="round"></path>
+      <path d="M38 196 L38 236 Q38 262 52 266 Q66 262 66 236 L66 196 M52 192 L52 240" fill="none" stroke="#3D3A3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </g>
+<g id="bb-spoon">
+      <path d="M543 252 L541 450 Q548 468 555 450 L553 252 Z" fill="#B8E0D2" stroke="#3D3A3A" stroke-width="3.5" stroke-linejoin="round"></path>
+      <ellipse cx="548" cy="224" rx="21" ry="31" fill="#FFD6BA" stroke="#3D3A3A" stroke-width="3.5"></ellipse>
+      <path d="M540 208 Q544 200 551 198" fill="none" stroke="#3D3A3A" stroke-width="2.5" stroke-linecap="round"></path>
+    </g>
+<g id="bb-leaf">
+      <path d="M0 0 C18 -26 58 -28 76 0 C58 26 18 26 0 0 Z" fill="#B8E0D2" stroke="#3D3A3A" stroke-width="3.5" stroke-linejoin="round"></path>
+      <path d="M-12 6 L0 0 L60 0 M24 0 l12 -9 M40 0 l10 8" fill="none" stroke="#3D3A3A" stroke-width="2.5" stroke-linecap="round"></path>
+    </g>
+<path id="bb-skyline" d="M178 458 h40 v-14 h14 v14 h20 q12 -22 24 0 h30 v-24 l6 -8 l6 8 v24 h40 q8 -14 16 0 h48" fill="none" stroke="#3D3A3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  </defs>
+
+      <rect x="0" y="0" width="600" height="600" fill="#FFF7F5"></rect>
+      <circle cx="300" cy="330" r="250" fill="#FFD6BA" opacity="0.45"></circle>
+      <g>
+        <circle cx="311" cy="339" r="210" fill="#B8E0D2" opacity="0.85"></circle>
+        <circle cx="300" cy="330" r="214" fill="none" stroke="#3D3A3A" stroke-width="4"></circle>
+        <circle cx="300" cy="330" r="180" fill="none" stroke="#3D3A3A" stroke-width="2.5" stroke-dasharray="560 34 300 26 160 50" stroke-linecap="round"></circle>
+        <path d="M258 104 c-16 -14 16 -22 0 -36 c-16 -14 16 -22 0 -34 M300 96 c-18 -16 18 -24 0 -40 c-18 -16 18 -24 0 -38 M342 104 c-16 -14 16 -22 0 -36 c-16 -14 16 -22 0 -34" fill="none" stroke="#3D3A3A" stroke-width="3.5" stroke-linecap="round"></path>
+        <use href="#bb-fork" xlink:href="#bb-fork"></use>
+        <use href="#bb-spoon" xlink:href="#bb-spoon"></use>
+        <use href="#bb-leaf" xlink:href="#bb-leaf" transform="translate(430 140) rotate(-32)"></use>
+        <path d="M112 112 v14 M105 119 h14 M488 520 v12 M482 526 h12" stroke="#3D3A3A" stroke-width="2.5" stroke-linecap="round"></path>
+        <circle cx="130" cy="548" r="4" fill="#F7A8A0"></circle>
+        <circle cx="478" cy="74" r="4" fill="#F7A8A0"></circle>
+      </g>
+      <g>
+        <text x="300" y="290" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" fill="#3D3A3A">Bangalore</text>
+        <text x="300" y="412" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-weight="800" font-size="134" letter-spacing="2" fill="#F7A8A0" stroke="#3D3A3A" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Bites</text>
+        <use href="#bb-skyline" xlink:href="#bb-skyline" transform="translate(0 -6)"></use>
+      </g>
+    
+</svg>

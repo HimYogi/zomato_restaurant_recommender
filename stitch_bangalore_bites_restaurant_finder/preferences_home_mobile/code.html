@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Bites — Preferences (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush-cream': '#FFF7F5',
+        'pastel-coral': '#F7A8A0',
+        'soft-mint': '#B8E0D2',
+        'pale-peach': '#FFD6BA',
+        'warm-white': '#FFFAF8',
+        'warm-charcoal': '#3D3A3A',
+        'muted-mauve': '#7A7373',
+        'rose-gray': '#EDE4E1',
+        'soft-sage': '#A8D5BA',
+        'soft-apricot': '#F5C6AA',
+        'mint-tint': '#EFF9F5',
+        'coral-tint': '#FFEDEA',
+        'peach-tint': '#FFEDE3',
+        'apricot-tint': '#FFEDE4',
+        'sage-tint': '#E8F5ED',
+        'primary': '#F7A8A0',
+        'on-primary': '#3D3A3A',
+        'primary-hover': '#F2968D',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#53211D',
+        'secondary': '#B8E0D2',
+        'on-secondary': '#10372D',
+        'secondary-container': '#EFF9F5',
+        'on-secondary-container': '#294D43',
+        'tertiary': '#FFD6BA',
+        'on-tertiary': '#432B18',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#5C412C',
+        'background': '#FFF7F5',
+        'on-background': '#3D3A3A',
+        'surface': '#FFFAF8',
+        'on-surface': '#3D3A3A',
+        'surface-container-low': '#FFF7F5',
+        'surface-container': '#FAF0ED',
+        'on-surface-variant': '#635D5D',
+        'outline': '#C7BCBA',
+        'outline-variant': '#EDE4E1',
+        'success': '#A8D5BA',
+        'on-success': '#0C3825',
+        'warning': '#F5C6AA',
+        'on-warning': '#462A16',
+        'error': '#F5C6AA',
+        'on-error': '#462A16',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] flex flex-col bg-gradient-to-b from-secondary-container via-background to-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 w-full px-gutter-md pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Soft pastel hero header -->
+      <header class="rounded-xl bg-gradient-to-br from-secondary-container via-surface to-primary-container border border-outline-variant px-gutter-lg py-gutter-lg text-center shadow-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-background mb-gutter-xs text-balance">Bangalore Bites</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Find your next favorite table in the city</p>
+      </header>
+
+      <!-- Preference form card -->
+      <section aria-label="Dining preferences" class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-lg">
+        <!-- 1. Locations -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <label data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Locations</label>
+              <span id="locality-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Select up to 5 localities (2 selected)</span>
+            </div>
+            <!-- COMPONENT: button-tertiary -->
+            <button id="clear-locations" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Clear</span>
+            </button>
+          </div>
+
+          <div id="locality-chips" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Bangalore localities">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">Indiranagar</span>
+            </button>
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">Koramangala</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check hidden" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">Jayanagar</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check hidden" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">Malleswaram</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check hidden" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">Church Street</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-md chip-check hidden" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md" class="text-label-md">HSR Layout</span>
+            </button>
+          </div>
+
+          <!-- Gentle mint helper banner -->
+          <div id="no-location-banner" role="region" aria-label="Locality helper" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="hidden flex items-start gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-secondary-container border border-secondary text-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Pick at least one locality (up to 5), then get recommendations.</p>
+          </div>
+        </div>
+
+        <!-- 2. Budget -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Budget</label>
+          <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded-full bg-surface-container-low border border-outline-variant" role="radiogroup" aria-label="Budget">
+            <button type="button" role="radio" aria-checked="false" class="budget-btn py-2.5 px-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Low</span>
+            </button>
+            <button type="button" role="radio" aria-checked="true" class="budget-btn py-2.5 px-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary font-label shadow-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Medium</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="budget-btn py-2.5 px-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">High</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Cuisine -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="cuisine-select-m" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cuisine</label>
+          <select id="cuisine-select-m" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            <option value>Any popular cuisine</option>
+            <option value="South Indian" selected>South Indian</option>
+            <option value="North Indian">North Indian</option>
+            <option value="Cafe &amp; Bakery">Cafe &amp; Bakery</option>
+            <option value="Pan-Asian &amp; Burmese">Pan-Asian &amp; Burmese</option>
+            <option value="Continental">Continental</option>
+            <option value="Biryani">Biryani</option>
+          </select>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cuisine-custom-m" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Or type a cuisine</label>
+            <input id="cuisine-custom-m" type="text" placeholder="e.g. Biryani, Cafe, Chinese" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- 4. Minimum rating -->
+        <!-- COMPONENT: slider-continuous -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Minimum rating</span>
+            <span id="rating-badge" data-design-text-token="label-md" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-tint text-on-success font-label text-label-md tabular-nums">★ 3.5+</span>
+          </div>
+          <input id="rating-slider" type="range" min="3.0" max="5.0" value="3.5" step="0.1" class="w-full h-2 bg-surface-container rounded-full appearance-none cursor-pointer accent-primary">
+          <div class="flex justify-between text-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3.0</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.0</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">5.0</span>
+          </div>
+        </label>
+
+        <!-- 5. Additional preferences -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="extra-prefs-m" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Additional preferences</label>
+          <textarea id="extra-prefs-m" rows="2" placeholder="Family-friendly, rooftop, quick service…" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary resize-none"></textarea>
+        </div>
+
+        <!-- 6. Number of recommendations -->
+        <!-- COMPONENT: stepper-standard -->
+        <div role="group" aria-labelledby="stp-mobile-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="flex items-center justify-between gap-gutter-sm">
+          <span id="stp-mobile-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Recommendations</span>
+          <div class="inline-flex items-center gap-gutter-xs bg-surface-container-low border border-outline-variant rounded-full p-1">
+            <button id="step-dec" type="button" aria-label="Decrease recommendations" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <input id="step-val" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" aria-label="Number of recommendations" class="w-10 text-center bg-transparent border-0 font-label text-label-lg text-on-surface tabular-nums focus:ring-0 p-0">
+            <button id="step-inc" type="button" aria-label="Increase recommendations" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky bottom CTA on mobile -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-gutter-md py-gutter-md">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label transition-colors duration-state-change shadow-sm">
+        <span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.locality-chip');
+      const countEl = document.getElementById('locality-count');
+      const bannerEl = document.getElementById('no-location-banner');
+      const clearBtn = document.getElementById('clear-locations');
+
+      function updateLocationsUI() {
+        const selected = Array.from(chips).filter(c => c.getAttribute('aria-pressed') === 'true');
+        countEl.textContent = 'Select up to 5 localities (' + selected.length + ' selected)';
+        bannerEl.classList.toggle('hidden', selected.length > 0);
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isPressed = chip.getAttribute('aria-pressed') === 'true';
+          const selectedCount = Array.from(chips).filter(c => c.getAttribute('aria-pressed') === 'true').length;
+          if (!isPressed && selectedCount >= 5) return;
+          const next = !isPressed;
+          chip.setAttribute('aria-pressed', String(next));
+          const check = chip.querySelector('.chip-check');
+          if (next) {
+            chip.className = 'locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary font-label transition-colors duration-state-change';
+            if (check) check.classList.remove('hidden');
+          } else {
+            chip.className = 'locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change';
+            if (check) check.classList.add('hidden');
+          }
+          updateLocationsUI();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        chips.forEach(chip => {
+          chip.setAttribute('aria-pressed', 'false');
+          chip.className = 'locality-chip inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label transition-colors duration-state-change';
+          const check = chip.querySelector('.chip-check');
+          if (check) check.classList.add('hidden');
+        });
+        updateLocationsUI();
+      });
+
+      const budgetBtns = document.querySelectorAll('.budget-btn');
+      budgetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          budgetBtns.forEach(b => {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'budget-btn py-2.5 px-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'budget-btn py-2.5 px-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary font-label shadow-sm transition-colors duration-state-change';
+        });
+      });
+
+      const slider = document.getElementById('rating-slider');
+      const badge = document.getElementById('rating-badge');
+      slider.addEventListener('input', () => {
+        badge.textContent = '★ ' + Number(slider.value).toFixed(1) + '+';
+      });
+
+      const stepVal = document.getElementById('step-val');
+      document.getElementById('step-dec').addEventListener('click', () => {
+        stepVal.value = String(Math.max(1, Number(stepVal.value) - 1));
+      });
+      document.getElementById('step-inc').addEventListener('click', () => {
+        stepVal.value = String(Math.min(10, Number(stepVal.value) + 1));
+      });
+    })();
+  </script>
+
+
+</body></html>

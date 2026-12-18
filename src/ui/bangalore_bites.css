@@ -1,0 +1,524 @@
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Baloo+2:wght@800&family=Lexend:wght@400;600;700&family=Nunito:wght@400;600;700&family=Young+Serif&display=swap");
+
+:root {
+  /* Page canvas — same pastel family, a step darker for contrast */
+  --blush-cream: #EADDD8;
+  --page-mint: #D4E8E0;
+  --pastel-coral: #F7A8A0;
+  --soft-mint: #B8E0D2;
+  --pale-peach: #FFD6BA;
+  --warm-white: #FFFAF8;
+  --warm-charcoal: #3D3A3A;
+  --muted-mauve: #7A7373;
+  --rose-gray: #D9CFCB;
+  --soft-sage: #A8D5BA;
+  --soft-apricot: #F5C6AA;
+  --mint-tint: #E3F2EC;
+  --coral-tint: #FFEDEA;
+  --peach-tint: #FFEDE3;
+  --apricot-tint: #FFEDE4;
+  --sage-tint: #E8F5ED;
+  --primary: #F7A8A0;
+  --primary-hover: #F2968D;
+  --on-primary: #3D3A3A;
+  --secondary-container: #D4E8E0;
+  --on-secondary-container: #294D43;
+  --surface: #FFFAF8;
+  --outline-variant: #D9CFCB;
+  --input-fill: #F3EBE8;
+  --shadow-soft: 0 8px 24px -6px rgba(61, 58, 58, 0.10);
+  --shadow-card: 0 10px 28px -8px rgba(61, 58, 58, 0.14);
+}
+
+html, body, [class*="css"] {
+  font-family: "Nunito", sans-serif !important;
+  color: var(--warm-charcoal);
+}
+
+.stApp {
+  background: linear-gradient(180deg, var(--page-mint) 0%, var(--blush-cream) 32%, var(--blush-cream) 100%);
+}
+
+/* Transparent toolbar so the page gradient shows through */
+.stApp > header,
+.stAppHeader,
+header[data-testid="stHeader"],
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+.stAppToolbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+}
+
+.block-container {
+  max-width: 720px !important;
+  /* Clear the fixed Streamlit toolbar (~60px) plus visible breathing room */
+  padding-top: 5.5rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* Primary buttons (incl. Get recommendations) — white text */
+div.stButton > button[kind="primary"],
+div.stFormSubmitButton > button[kind="primary"],
+button[data-testid="baseButton-primary"],
+button[data-testid="stBaseButton-primary"],
+div[data-testid="stFormSubmitButton"] button {
+  background-color: var(--primary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--primary) !important;
+  border-radius: 12px !important;
+  font-family: "Lexend", sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: var(--shadow-soft);
+  transition: background-color 150ms ease-out;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+div.stButton > button[kind="primary"] *,
+div.stFormSubmitButton > button[kind="primary"] *,
+button[data-testid="baseButton-primary"] *,
+button[data-testid="stBaseButton-primary"] *,
+div[data-testid="stFormSubmitButton"] button * {
+  font-family: "Lexend", sans-serif !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+div.stButton > button[kind="primary"]:hover,
+div.stFormSubmitButton > button[kind="primary"]:hover,
+button[data-testid="baseButton-primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover,
+div[data-testid="stFormSubmitButton"] button:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  color: #FFFFFF !important;
+}
+div.stButton > button[kind="primary"]:hover *,
+div.stFormSubmitButton > button[kind="primary"]:hover *,
+button[data-testid="baseButton-primary"]:hover *,
+button[data-testid="stBaseButton-primary"]:hover *,
+div[data-testid="stFormSubmitButton"] button:hover * {
+  color: #FFFFFF !important;
+}
+
+/* Secondary / default buttons */
+div.stButton > button[kind="secondary"],
+div.stButton > button:not([kind="primary"]),
+button[data-testid="baseButton-secondary"] {
+  background-color: var(--surface) !important;
+  color: var(--muted-mauve) !important;
+  border: 1px solid var(--outline-variant) !important;
+  border-radius: 12px !important;
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Filter form card — lighter surface against the darker page */
+[data-testid="stForm"] {
+  background: var(--surface) !important;
+  border: 1px solid var(--outline-variant) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem 1.35rem 1.25rem !important;
+  box-shadow: var(--shadow-card);
+}
+
+/* Locations row — same elevated surface as the form */
+div[data-testid="stHorizontalBlock"]:has([data-testid="stMultiSelect"]) {
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  padding: 1rem 1.15rem 0.75rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Inputs */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stSelectbox [data-baseweb="select"] > div,
+.stMultiSelect [data-baseweb="select"] > div {
+  background-color: var(--input-fill) !important;
+  border-radius: 12px !important;
+  border-color: var(--outline-variant) !important;
+  font-family: "Nunito", sans-serif !important;
+  color: var(--warm-charcoal) !important;
+}
+
+.stSlider [data-baseweb="slider"] [role="slider"] {
+  background-color: var(--primary) !important;
+}
+
+/* Body copy */
+.stMarkdown, .stCaption {
+  font-family: "Nunito", sans-serif !important;
+  color: var(--warm-charcoal) !important;
+}
+
+/* Filter / widget names */
+label,
+.stSelectbox label,
+.stSlider label,
+.stMultiSelect label,
+.stTextInput label,
+.stTextArea label,
+.stNumberInput label,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] span {
+  font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+  font-weight: 700 !important;
+  color: var(--warm-charcoal) !important;
+}
+
+/* Alerts — soften Streamlit defaults toward pastel */
+div[data-testid="stAlert"] {
+  border-radius: 16px !important;
+  border: 1px solid var(--outline-variant) !important;
+  font-family: "Nunito", sans-serif !important;
+}
+
+/* Spinner accent */
+div[data-testid="stSpinner"] > div {
+  border-top-color: var(--primary) !important;
+}
+
+/* Dataframe */
+div[data-testid="stDataFrame"] {
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+}
+
+/* Hide Streamlit chrome a bit */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+
+/* ---- Bangalore Bites HTML components ---- */
+.bb-hero {
+  text-align: center;
+  padding: 20px 16px 22px;
+  margin-top: 1.75rem;
+  margin-bottom: 8px;
+  border-radius: 24px;
+  border: 1px solid var(--outline-variant);
+  background: linear-gradient(135deg, var(--secondary-container), var(--surface) 45%, var(--coral-tint));
+  box-shadow: var(--shadow-soft);
+}
+.bb-hero-logo-frame {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 4px auto;
+  line-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: transparent;
+}
+.bb-hero-logo-frame img,
+.bb-hero-logo-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+.bb-hero p {
+  font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+  font-size: 16px;
+  font-weight: 700 !important;
+  line-height: 26px;
+  color: #635D5D;
+  margin: 8px 0 0 0;
+}
+@media (max-width: 640px) {
+  .bb-hero {
+    padding: 14px 10px 18px;
+  }
+  .bb-hero-logo-frame img,
+  .bb-hero-logo-frame svg {
+    max-height: 140px;
+  }
+  .bb-hero p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.bb-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  margin: 8px 0 16px 0;
+  font-family: "Nunito", sans-serif !important;
+  font-size: 14px;
+  line-height: 22px;
+}
+.bb-banner-info {
+  background: var(--secondary-container);
+  border: 1px solid var(--soft-mint);
+  color: var(--on-secondary-container);
+}
+.bb-banner-warning {
+  background: var(--apricot-tint);
+  border: 1px solid var(--soft-apricot);
+  color: #462A16;
+}
+.bb-banner-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.bb-filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin: 8px 0 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.bb-filter-brand {
+  font-family: "Alegreya", serif !important;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--warm-charcoal);
+  margin-right: 4px;
+}
+.bb-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: "Nunito", sans-serif !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.bb-chip-primary {
+  background: var(--coral-tint);
+  color: #53211D;
+  border: 1px solid var(--primary);
+}
+.bb-chip-peach {
+  background: var(--peach-tint);
+  color: #5C412C;
+}
+.bb-chip-mint {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.bb-chip-sage {
+  background: var(--sage-tint);
+  color: #0C3825;
+}
+
+.bb-summary {
+  background: var(--secondary-container);
+  border: 1px solid var(--soft-mint);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin: 8px 0 24px 0;
+  box-shadow: var(--shadow-soft);
+}
+.bb-summary-title {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--on-secondary-container);
+  margin: 0 0 8px 0;
+}
+.bb-summary p {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-secondary-container);
+  margin: 0;
+}
+
+.bb-section-title {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--warm-charcoal);
+  margin: 8px 0 16px 0;
+}
+
+.bb-card {
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin: 0 0 16px 0;
+  box-shadow: var(--shadow-soft);
+}
+.bb-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.bb-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.bb-card-title-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.bb-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--pale-peach);
+  color: #432B18;
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.bb-card-name {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--warm-charcoal);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  cursor: default;
+}
+.bb-card-meta {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 14px;
+  line-height: 22px;
+  color: #635D5D;
+  margin: 4px 0 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.bb-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--sage-tint);
+  color: #0C3825;
+  font-family: "Nunito", sans-serif !important;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.bb-cuisine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.bb-why {
+  background: var(--blush-cream);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.bb-why-label {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 12px;
+  font-weight: 600;
+  color: #635D5D;
+  margin: 0 0 4px 0;
+}
+.bb-why p {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--warm-charcoal);
+  margin: 0;
+}
+/* Native Streamlit link under each restaurant card */
+div[data-testid="stLinkButton"] {
+  margin: -0.35rem 0 1.1rem 0;
+  width: fit-content;
+}
+div[data-testid="stLinkButton"] > a,
+div[data-testid="stLinkButton"] button {
+  width: auto !important;
+  background-color: var(--secondary-container) !important;
+  color: var(--on-secondary-container) !important;
+  border: 1px solid var(--soft-mint) !important;
+  border-radius: 9999px !important;
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+div[data-testid="stLinkButton"] > a:hover,
+div[data-testid="stLinkButton"] button:hover {
+  background-color: var(--soft-mint) !important;
+  color: var(--on-secondary-container) !important;
+}
+
+.bb-empty {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  padding: 40px 24px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-soft);
+}
+.bb-empty-illu {
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 24px auto;
+  border-radius: 9999px;
+  border: 1px solid var(--outline-variant);
+  background: linear-gradient(135deg, var(--secondary-container), var(--blush-cream), var(--coral-tint));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bb-empty h2 {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--warm-charcoal);
+  margin: 0 0 8px 0;
+}
+.bb-empty p {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 16px;
+  line-height: 26px;
+  color: #635D5D;
+  margin: 0 auto;
+  max-width: 28rem;
+}

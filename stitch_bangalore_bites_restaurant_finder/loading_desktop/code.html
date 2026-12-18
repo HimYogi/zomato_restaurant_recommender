@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Bites — Finding restaurants</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush-cream': '#FFF7F5',
+        'pastel-coral': '#F7A8A0',
+        'soft-mint': '#B8E0D2',
+        'pale-peach': '#FFD6BA',
+        'warm-white': '#FFFAF8',
+        'warm-charcoal': '#3D3A3A',
+        'muted-mauve': '#7A7373',
+        'rose-gray': '#EDE4E1',
+        'soft-sage': '#A8D5BA',
+        'soft-apricot': '#F5C6AA',
+        'mint-tint': '#EFF9F5',
+        'coral-tint': '#FFEDEA',
+        'peach-tint': '#FFEDE3',
+        'apricot-tint': '#FFEDE4',
+        'sage-tint': '#E8F5ED',
+        'primary': '#F7A8A0',
+        'on-primary': '#3D3A3A',
+        'primary-hover': '#F2968D',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#53211D',
+        'secondary': '#B8E0D2',
+        'on-secondary': '#10372D',
+        'secondary-container': '#EFF9F5',
+        'on-secondary-container': '#294D43',
+        'tertiary': '#FFD6BA',
+        'on-tertiary': '#432B18',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#5C412C',
+        'background': '#FFF7F5',
+        'on-background': '#3D3A3A',
+        'surface': '#FFFAF8',
+        'on-surface': '#3D3A3A',
+        'surface-container-low': '#FFF7F5',
+        'surface-container': '#FAF0ED',
+        'on-surface-variant': '#635D5D',
+        'outline': '#C7BCBA',
+        'outline-variant': '#EDE4E1',
+        'success': '#A8D5BA',
+        'on-success': '#0C3825',
+        'warning': '#F5C6AA',
+        'on-warning': '#462A16',
+        'error': '#F5C6AA',
+        'on-error': '#462A16',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[1024px] overflow-hidden bg-gradient-to-b from-secondary-container via-background to-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle abstract food-inspired background motifs -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute -top-12 -right-12 w-72 h-72 text-primary opacity-15" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="84" stroke="currentColor" stroke-width="2"></circle>
+        <circle cx="100" cy="100" r="56" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"></circle>
+      </svg>
+      <svg class="absolute top-64 -left-16 w-64 h-64 text-secondary opacity-25" viewBox="0 0 200 200" fill="none">
+        <path d="M40 150C40 90 90 40 150 40C150 100 100 150 40 150Z" stroke="currentColor" stroke-width="2"></path>
+        <path d="M40 150L125 65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </div>
+
+    <main class="relative z-10 max-w-2xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+      <!-- Soft pastel hero header -->
+      <header class="rounded-xl bg-gradient-to-br from-secondary-container via-surface to-primary-container border border-outline-variant px-gutter-xl py-gutter-xl text-center shadow-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-background mb-gutter-sm text-balance">Bangalore Bites</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Find your next favorite table in the city</p>
+      </header>
+
+      <!-- Dimmed preference form with centered soft spinner -->
+      <section aria-busy="true" aria-label="Loading recommendations" class="relative">
+        <!-- Dimmed form -->
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg opacity-40 pointer-events-none select-none" aria-hidden="true">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Locations</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Clear</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md">Indiranagar</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md">Koramangala</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md">Jayanagar</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md">Malleswaram</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md">Church Street</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Budget</span>
+            <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded-full bg-surface-container-low border border-outline-variant">
+              <span class="py-2.5 px-gutter-md rounded-full text-center text-on-surface-variant font-label text-label-md">Low</span>
+              <span class="py-2.5 px-gutter-md rounded-full text-center bg-primary-container text-on-primary-container border border-primary font-label text-label-md">Medium</span>
+              <span class="py-2.5 px-gutter-md rounded-full text-center text-on-surface-variant font-label text-label-md">High</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cuisine</span>
+            <div class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface">South Indian</div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Minimum rating</span>
+              <span class="px-3 py-1 rounded-full bg-sage-tint text-on-success font-label text-label-md tabular-nums">★ 3.5+</span>
+            </div>
+            <div class="w-full h-2 bg-surface-container rounded-full"></div>
+          </div>
+
+          <div class="pt-gutter-sm">
+            <div class="w-full py-4 rounded-md bg-primary text-on-primary text-center font-label text-label-lg">Get recommendations</div>
+          </div>
+        </div>
+
+        <!-- Centered soft spinner overlay -->
+        <div class="absolute inset-0 flex items-center justify-center p-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-xl px-gutter-xl py-gutter-xl shadow-md flex flex-col items-center gap-gutter-md text-center max-w-xs w-full">
+            <div class="relative w-14 h-14 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border-4 border-primary-container"></div>
+              <div class="w-14 h-14 rounded-full border-4 border-transparent border-t-primary animate-spin absolute inset-0"></div>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Finding restaurants…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

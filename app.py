@@ -1,8 +1,9 @@
-"""Streamlit UI for Bangalore restaurant recommendations."""
+"""Streamlit UI for Bangalore Bites restaurant recommendations."""
 
 from __future__ import annotations
 
 from dataclasses import replace
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -13,6 +14,17 @@ from src.data.filter import top_cuisines, unique_locations
 from src.data.load import load_raw_dataset
 from src.models.schemas import BudgetBand, Preferences
 from src.services.recommend import recommend
+from src.ui.components import (
+    empty_state,
+    filter_chip_strip,
+    hero,
+    info_banner,
+    restaurant_card,
+    section_title,
+    summary_card,
+    warning_banner,
+)
+from src.ui.theme import apply_theme
 
 BUDGET_LABELS: dict[str, BudgetBand] = {
     "Low": "low",
@@ -26,8 +38,19 @@ def _clear_selected_locations() -> None:
     st.session_state.selected_locations = []
 
 
+def resolve_cuisine(cuisine_pick: str, cuisine_custom: str) -> str:
+    """Prefer a non-empty typed cuisine; otherwise use the dropdown selection.
+
+    Typed and dropdown values are never combined.
+    """
+    custom = cuisine_custom.strip()
+    return custom or cuisine_pick
+
+
 @st.cache_data(show_spinner="Loading Bangalore restaurants…")
 def get_cleaned_data() -> pd.DataFrame:
+    # Cache version bump when clean_restaurants semantics change (e.g. mojibake repair).
+    _clean_cache_version = 3
     raw = load_raw_dataset()
     return clean_restaurants(raw)
 
@@ -72,34 +95,6 @@ def _settings_with_secrets(base: Settings) -> Settings:
         return base
 
 
-def _format_cost(value: float | None) -> str:
-    if value is None:
-        return "—"
-    return f"₹{value:,.0f} for two"
-
-
-def _format_rating(value: float | None) -> str:
-    if value is None:
-        return "—"
-    return f"{value:.1f}"
-
-
-def _render_ranked_item(item: dict) -> None:
-    rank = item.get("rank", "")
-    name = item.get("name") or "Unknown"
-    header = f"{rank}. {name}" if rank != "" else name
-    st.subheader(header)
-    st.write(f"**Cuisine:** {item.get('cuisines') or '—'}")
-    st.write(f"**Rating:** {_format_rating(item.get('rating'))}")
-    st.write(f"**Estimated cost:** {_format_cost(item.get('cost_for_two'))}")
-    reason = item.get("reason") or ""
-    st.write("**Explanation:**")
-    st.write(reason)  # plain text — never unsafe_allow_html
-    url = item.get("url")
-    if url:
-        st.markdown(f"[View on Zomato]({url})")
-
-
 def _candidates_table(candidates: list) -> pd.DataFrame:
     rows = []
     for c in candidates:
@@ -117,23 +112,21 @@ def _candidates_table(candidates: list) -> pd.DataFrame:
 
 
 def main() -> None:
+    _mark = Path(__file__).resolve().parent / "src" / "ui" / "assets" / "bangalore_bites_mark.svg"
     st.set_page_config(
-        page_title="Bangalore Restaurant Recommendations",
+        page_title="Bangalore Bites",
+        page_icon=str(_mark) if _mark.exists() else "🍽️",
         layout="centered",
     )
-
-    st.title("Bangalore Restaurant Recommendations")
-    st.caption(
-        "Filter Zomato Bangalore restaurants by your preferences, "
-        "then get an AI-ranked shortlist with explanations."
-    )
+    apply_theme()
+    hero()
 
     settings = _settings_with_secrets(get_settings())
     df, load_error = safe_load_cleaned_data()
     if load_error is not None or df is None:
-        st.error(
+        warning_banner(
             "Could not load Bangalore restaurant data. "
-            "Check your network connection and try refreshing the page.\n\n"
+            "Check your network connection and try refreshing the page. "
             f"Details: {load_error}"
         )
         return
@@ -148,19 +141,19 @@ def main() -> None:
     loc_col, clear_col = st.columns([4, 1])
     with loc_col:
         selected_locations = st.multiselect(
-            "Locations (Bangalore areas)",
+            "Locations",
             options=locations if locations else [],
             max_selections=5,
             placeholder="Select up to 5 localities",
             disabled=not locations,
             key="selected_locations",
-            help="Pick 1–5 areas. Recommendations include restaurants in any selected area.",
+            help="Pick 1–5 Bangalore areas. Recommendations include restaurants in any selected area.",
         )
     with clear_col:
         st.write("")  # align with label
         st.write("")
         st.button(
-            "Clear locations",
+            "Clear",
             disabled=not st.session_state.selected_locations,
             on_click=_clear_selected_locations,
         )
@@ -173,13 +166,13 @@ def main() -> None:
             index=0,
         )
         cuisine_custom = st.text_input(
-            "Or type a cuisine (overrides selection if filled)",
+            "Or type a cuisine",
             value="",
             placeholder="e.g. Biryani, Cafe, Chinese",
         )
         min_rating = st.slider("Minimum rating", min_value=3.0, max_value=5.0, value=3.5, step=0.1)
         notes = st.text_area(
-            "Additional preferences (optional)",
+            "Additional preferences",
             value="",
             placeholder="Family-friendly, rooftop, quick service…",
         )
@@ -196,14 +189,14 @@ def main() -> None:
         return
 
     if not locations:
-        st.error("Restaurant data failed to load. Check your network and try again.")
+        warning_banner("Restaurant data failed to load. Check your network and try again.")
         return
 
     if not selected_locations:
-        st.info("Pick at least one locality (up to 5), then click Get recommendations.")
+        info_banner("Pick at least one locality (up to 5), then get recommendations.")
         return
 
-    cuisine = cuisine_custom.strip() or cuisine_pick
+    cuisine = resolve_cuisine(cuisine_pick, cuisine_custom)
     prefs = Preferences(
         locations=list(selected_locations)[:5],
         budget=BUDGET_LABELS[budget_label],
@@ -213,54 +206,62 @@ def main() -> None:
         result_limit=int(result_limit),
     )
 
+    filter_chip_strip(
+        locations=prefs.locations,
+        budget_label=budget_label,
+        cuisine=cuisine,
+        min_rating=float(min_rating),
+    )
+
     with st.spinner("Finding restaurants…"):
         result = recommend(df, prefs, settings)
 
     if result.status == "missing_api_key":
-        st.error(
+        warning_banner(
             result.message
             or (
                 "Missing API key. Set LLM_API_KEY (or GROQ_API_KEY) in `.env` locally, "
                 "or in Streamlit secrets when deployed."
             )
         )
-        st.info(
+        info_banner(
             "Local: copy `.env.example` → `.env` and add your key. "
             "Cloud: add the same key under App settings → Secrets."
         )
         return
 
     if result.status == "no_matches":
-        st.info(
-            result.message
-            or "No restaurants matched those filters. Try loosening location, cuisine, budget, or rating."
+        empty_state(
+            title="No restaurants matched.",
+            body=result.message
+            or (
+                "Try loosening filters—such as lowering the minimum rating "
+                "or adding a nearby locality."
+            ),
         )
         return
 
     if result.status == "llm_error":
-        st.warning(
+        warning_banner(
             result.message
             or "Could not get ranked explanations from the LLM. Showing filtered candidates."
         )
         if result.candidates:
-            st.subheader("Filtered candidates")
+            section_title("Filtered candidates")
             st.dataframe(_candidates_table(result.candidates), use_container_width=True)
         return
 
     # status == "ok"
     if result.summary:
-        st.markdown("### Summary")
-        st.write(result.summary)
+        summary_card(result.summary)
 
-    st.markdown("### Recommendations")
+    section_title("Recommendations")
     if not result.items:
-        st.info("No ranked recommendations to show.")
+        info_banner("No ranked recommendations to show.")
         return
 
     for item in result.items:
-        with st.container():
-            _render_ranked_item(item)
-            st.divider()
+        restaurant_card(item)
 
 
 if __name__ == "__main__":

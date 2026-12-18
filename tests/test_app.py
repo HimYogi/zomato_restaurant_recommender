@@ -68,3 +68,22 @@ def test_safe_load_cleaned_data_ok(monkeypatch):
     assert err is None
     assert df is not None
     assert list(df["location"]) == ["BTM"]
+
+
+@pytest.mark.parametrize(
+    ("cuisine_pick", "cuisine_custom", "expected"),
+    [
+        ("North Indian", "", "North Indian"),
+        ("North Indian", "   ", "North Indian"),
+        ("North Indian", "Biryani", "Biryani"),
+        ("North Indian", "  Chinese  ", "Chinese"),
+        ("Cafe", "South Indian", "South Indian"),
+    ],
+)
+def test_resolve_cuisine_custom_overrides_dropdown(
+    cuisine_pick: str, cuisine_custom: str, expected: str
+):
+    """Typed cuisine wins when non-empty; otherwise dropdown is used (never both)."""
+    from app import resolve_cuisine
+
+    assert resolve_cuisine(cuisine_pick, cuisine_custom) == expected

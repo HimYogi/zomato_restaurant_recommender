@@ -1,6 +1,6 @@
-# Bangalore Restaurant Recommendations
+# Bangalore Bites
 
-Streamlit app that filters the Hugging Face [Zomato restaurant dataset](https://huggingface.co/datasets/ManikaSaini/zomato-restaurant-recommendation) for **Bangalore**, then uses an OpenAI-compatible LLM (Groq by default) to rank and explain a shortlist of restaurants that match your preferences.
+Pastel-themed Streamlit app that filters the Hugging Face [Zomato restaurant dataset](https://huggingface.co/datasets/ManikaSaini/zomato-restaurant-recommendation) for **Bangalore**, then uses an OpenAI-compatible LLM (Groq by default) to rank and explain a shortlist of restaurants that match your preferences.
 
 ## Requirements
 
@@ -55,7 +55,10 @@ pytest tests/ -v
 ## Project layout
 
 - `app.py` — Streamlit UI
+- `src/ui/` — pastel theme CSS and HTML components
+- `.streamlit/config.toml` — Streamlit theme tokens
 - `src/data/` — load, clean, filter
 - `src/llm/` — prompts, client, JSON alignment
 - `src/services/recommend.py` — filter-then-LLM orchestrator
 - `docs/` — architecture and implementation plan
+- `stitch_bangalore_bites_restaurant_finder/` — Stitch design reference

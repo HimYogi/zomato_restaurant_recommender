@@ -61,6 +61,30 @@ def _as_optional_str(value: Any) -> str | None:
     return text or None
 
 
+def fix_mojibake(text: str) -> str:
+    """Repair common UTF-8→Latin-1 mojibake (e.g. ``CafÃ©`` → ``Café``).
+
+    Applies the latin-1/utf-8 round-trip repeatedly for multiply-encoded strings
+    (some Zomato names are nested 5+ layers deep). Stops when markers are gone,
+    repair no longer changes the text, or a round-trip is not valid.
+    """
+    if not text:
+        return text
+    current = text
+    # Deep nests in this dataset need more than 4 passes (e.g. Sector 7 Café).
+    for _ in range(16):
+        if "Ã" not in current and "Â" not in current:
+            break
+        try:
+            repaired = current.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+        if repaired == current:
+            break
+        current = repaired
+    return current
+
+
 def clean_restaurants(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return df.copy()
@@ -73,6 +97,7 @@ def clean_restaurants(df: pd.DataFrame) -> pd.DataFrame:
     if "name" in out.columns:
         out = out[out["name"].notna()]
         out = out[out["name"].astype(str).str.strip() != ""]
+        out["name"] = out["name"].astype(str).map(lambda v: fix_mojibake(v.strip()))
     else:
         return out.iloc[0:0].copy()
 

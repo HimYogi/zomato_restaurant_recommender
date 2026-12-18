@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Bites — Recommendations (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush-cream': '#FFF7F5',
+        'pastel-coral': '#F7A8A0',
+        'soft-mint': '#B8E0D2',
+        'pale-peach': '#FFD6BA',
+        'warm-white': '#FFFAF8',
+        'warm-charcoal': '#3D3A3A',
+        'muted-mauve': '#7A7373',
+        'rose-gray': '#EDE4E1',
+        'soft-sage': '#A8D5BA',
+        'soft-apricot': '#F5C6AA',
+        'mint-tint': '#EFF9F5',
+        'coral-tint': '#FFEDEA',
+        'peach-tint': '#FFEDE3',
+        'apricot-tint': '#FFEDE4',
+        'sage-tint': '#E8F5ED',
+        'primary': '#F7A8A0',
+        'on-primary': '#3D3A3A',
+        'primary-hover': '#F2968D',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#53211D',
+        'secondary': '#B8E0D2',
+        'on-secondary': '#10372D',
+        'secondary-container': '#EFF9F5',
+        'on-secondary-container': '#294D43',
+        'tertiary': '#FFD6BA',
+        'on-tertiary': '#432B18',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#5C412C',
+        'background': '#FFF7F5',
+        'on-background': '#3D3A3A',
+        'surface': '#FFFAF8',
+        'on-surface': '#3D3A3A',
+        'surface-container-low': '#FFF7F5',
+        'surface-container': '#FAF0ED',
+        'on-surface-variant': '#635D5D',
+        'outline': '#C7BCBA',
+        'outline-variant': '#EDE4E1',
+        'success': '#A8D5BA',
+        'on-success': '#0C3825',
+        'warning': '#F5C6AA',
+        'on-warning': '#462A16',
+        'error': '#F5C6AA',
+        'on-error': '#462A16',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Slim sticky filter summary bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-display text-title-lg text-on-background">Bangalore Bites</span>
+        <!-- COMPONENT: button-tertiary -->
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="text-label-md">Edit</span>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm">Indiranagar</span>
+        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm">Koramangala</span>
+        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Medium</span>
+        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">South Indian</span>
+        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-sage-tint text-on-success font-label text-label-sm tabular-nums">★ 3.5+</span>
+      </div>
+    </header>
+
+    <main class="w-full px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- AI Summary card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-secondary-container border border-secondary rounded-xl p-gutter-md shadow-sm">
+        <header class="mb-gutter-xs flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-on-secondary-container" aria-hidden="true">auto_awesome</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-secondary-container">Summary</h2>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary-container text-pretty">
+          Three warm, reliable tables across Indiranagar and Koramangala within a medium budget—balancing relaxed ambiance and high ratings above 3.5.
+        </p>
+      </article>
+
+      <!-- Recommendations list -->
+      <section aria-labelledby="recs-mobile-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="recs-mobile-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Recommendations</h2>
+
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-tertiary text-on-tertiary font-label text-label-md shrink-0 tabular-nums">1</span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Burma Burma</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Indiranagar · ₹1,400 for two</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-success shrink-0">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.6</span>
+            </div>
+          </header>
+
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Burmese</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Tea Room</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-gutter-sm border border-outline-variant">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-0.5">Why this fits</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Calm, sunlit dining room on 100 Feet Road with unhurried service and comforting khao suey.
+            </p>
+          </div>
+
+          <footer class="flex justify-end">
+            <a href="#zomato-burma-burma" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label">
+              <span data-design-text-token="label-md" class="text-label-md">View on Zomato</span>
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-tertiary text-on-tertiary font-label text-label-md shrink-0 tabular-nums">2</span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The Hole in the Wall Cafe</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Koramangala · ₹900 for two</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-success shrink-0">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.4</span>
+            </div>
+          </header>
+
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Cafe</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Continental</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-gutter-sm border border-outline-variant">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-0.5">Why this fits</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Breezy Koramangala 4th Block favorite known for warm waffles and comfortable casual seating.
+            </p>
+          </div>
+
+          <footer class="flex justify-end">
+            <a href="#zomato-hole-in-the-wall" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label">
+              <span data-design-text-token="label-md" class="text-label-md">View on Zomato</span>
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-tertiary text-on-tertiary font-label text-label-md shrink-0 tabular-nums">3</span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nagarjuna</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Indiranagar · ₹1,100 for two</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-success shrink-0">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4.3</span>
+            </div>
+          </header>
+
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">South Indian</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Andhra</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-gutter-sm border border-outline-variant">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-0.5">Why this fits</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Classic banana-leaf thalis with prompt, friendly service and generous portions inside your budget.
+            </p>
+          </div>
+
+          <footer class="flex justify-end">
+            <a href="#zomato-nagarjuna" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label">
+              <span data-design-text-token="label-md" class="text-label-md">View on Zomato</span>
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
